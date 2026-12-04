@@ -22,7 +22,7 @@
     <div class="kick rv" data-fr="Visum, en latin : « cela a été vu »">Visum, Latin: “it has been seen”</div>
     <h1 class="serif rv" style="--d:.15s" data-fr="Il écrit comme vous. Rien ne part sans votre <em class=&quot;g&quot;>visa.</em>">It writes the way you do. Nothing leaves without your <em class="g">visa.</em></h1>
     <p class="sub rv" style="--d:.3s" data-fr="Une mémoire locale qui apprend à n'importe quel agent IA comment s'adresser à vos interlocuteurs : qui ils sont, comment vous écrivez à chacun, ce que vous avez promis. Au début, vous validez chaque message. Ensuite, vous accordez des mandats, contact par contact. <b>La porte contrôle chaque envoi dans tous les cas</b>, dans le code et non dans une consigne.">A local memory that teaches any AI agent how to deal with your people: who they are, how you write to each of them, what you promised. At first you approve every message. Later you grant mandates, contact by contact. <b>The gate checks every send either way</b>, in code rather than in a prompt.</p>
-    <div class="cta rv" style="--d:.45s"><a class="btn h" href="#situations" data-fr="Voir cinq situations réelles">See five real situations</a><span class="cmd"><i>$</i>pipx install .</span></div>
+    <div class="cta rv" style="--d:.45s"><a class="btn h" href="#situations" data-fr="Voir cinq situations réelles">See five real situations</a><span class="cmd"><i>$</i>./visum --version</span></div>
   </div>
   <div class="viz">
     <div class="sheet">
@@ -83,7 +83,7 @@
   <div class="sh"><div><div class="num" data-fr="03 — LA PORTE">03 — THE GATE</div><h2 class="serif rv" data-fr="Contrôlé dans le code, <em class=&quot;g&quot;>pas dans une consigne.</em>">Checked in code, <em class="g">not in a prompt.</em></h2></div><p class="rv" data-fr="Chaque message sortant passe les trois mêmes étapes. Un refus signifie que rien n'est parti.">Every outbound message passes the same three steps. A refusal means nothing was sent.</p></div>
   <div class="steps rv">
     <div><b data-fr="ÉTAPE 1 · L'AGENT">STEP 1 · THE AGENT</b><h3 data-fr="Ouvrir le contrôle avant envoi">Open the pre-flight</h3><p data-fr="Visum relit le fil en direct, les destinataires, vos règles et votre ton pour ce contact.">Visum re-reads the live thread, the recipients, your rules and your tone for this contact.</p></div>
-    <div><b data-fr="ÉTAPE 2 · L'AGENT">STEP 2 · THE AGENT</b><h3 data-fr="Verrouiller le texte">Lock the wording</h3><p data-fr="Le texte exact est scellé par une empreinte SHA-256. Changez un caractère et le sceau se brise.">The exact text is sealed with a SHA-256 hash. Change one character and the seal breaks.</p></div>
+    <div><b data-fr="ÉTAPE 2 · L'AGENT">STEP 2 · THE AGENT</b><h3 data-fr="Verrouiller le texte">Lock the wording</h3><p data-fr="Le texte exact est scellé par une empreinte SHA-256, pièces jointes et rendez-vous d'agenda compris. Changez un caractère et le sceau se brise.">The exact text is sealed with a SHA-256 hash, attachments and calendar events included. Change one character and the seal breaks.</p></div>
     <div><b data-fr="ÉTAPE 3 · VOUS">STEP 3 · YOU</b><h3 data-fr="Donner votre parole">Give your word</h3><p data-fr="L'envoi exige un jeton à usage unique et l'accord du propriétaire, ou un mandat accordé auparavant.">The send needs a single-use token and the owner's consent, or a mandate you granted earlier.</p><i data-fr="vu, vas-y">seen, go ahead</i></div>
   </div>
   <table class="ex rv"><tr><th data-fr="CODE">EXIT</th><th data-fr="SENS">MEANING</th><th data-fr="CE QUI S'EST PASSÉ">WHAT HAPPENED</th></tr>
@@ -108,13 +108,13 @@
 </div></section>
 
 <section id="install" style="padding-top:0"><div class="wrap">
-  <div class="sh"><div><div class="num" data-fr="05 — INSTALLER">05 — INSTALL</div><h2 class="serif rv" data-fr="Du pur Python. <em class=&quot;g&quot;>Rien à héberger.</em>">Pure Python. <em class="g">Nothing to host.</em></h2></div><p class="rv" data-fr="La bibliothèque standard de Python 3.12 et un fichier SQLite local. Logiciel libre sous GNU AGPL-3.0.">Python 3.12 standard library and a local SQLite file. Free software under the GNU AGPL-3.0.</p></div>
+  <div class="sh"><div><div class="num" data-fr="05 — INSTALLER">05 — INSTALL</div><h2 class="serif rv" data-fr="Un seul fichier. <em class=&quot;g&quot;>Rien à héberger.</em>">One file. <em class="g">Nothing to host.</em></h2></div><p class="rv" data-fr="Un exécutable pour Linux, macOS ou Windows et un fichier SQLite local. Vos espaces professionnel et personnel restent séparés. Logiciel libre sous GNU AGPL-3.0.">One executable for Linux, macOS or Windows and a local SQLite file. Your work and personal spaces stay separate. Free software under the GNU AGPL-3.0.</p></div>
   <div class="cols" style="grid-template-columns:1fr 1.4fr">
-    <div class="box rv"><div class="st" data-fr="1 · INSTALLER">1 · INSTALL</div><h3 data-fr="Cloner et vérifier">Clone and verify</h3><pre>git clone https://github.com/human-in-command/visum.git
-cd visum
-pipx install .
-<span class="c"># offline test suite</span>
-python3 -m unittest discover -s tests -q</pre></div>
+    <div class="box rv"><div class="st" data-fr="1 · INSTALLER">1 · INSTALL</div><h3 data-fr="Télécharger et lancer">Download and run</h3><pre><span class="c"># from the latest release: linux, macos or windows</span>
+chmod +x visum-linux-x86_64
+./visum-linux-x86_64 --version
+<span class="c"># or from source, Python 3.12</span>
+pipx install .</pre></div>
     <div class="box rv" style="--d:.08s"><div class="st" data-fr="2 · ENVOYER EN SÛRETÉ">2 · SEND SAFELY</div><h3 data-fr="Les trois étapes, en commandes">The three steps, as commands</h3><pre><span class="c"># 1. open the pre-flight</span>
 visum preflight ouvrir --message 42 --sujet "Status" --engagement non --json
 <span class="c"># 2. lock the exact text</span>
