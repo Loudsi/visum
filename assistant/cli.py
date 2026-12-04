@@ -83,7 +83,7 @@ def _version_visum():
         from visum import __version__
         return __version__
     except ImportError:
-        return "0.1.0"
+        return "0.2.0"
 
 
 def construire_parseur(commandes):
