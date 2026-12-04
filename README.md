@@ -97,7 +97,8 @@ Every outbound write — message, reaction, email, or calendar change — must p
    - **Live group membership check** (refuses if an unexpected participant joined the chat),
    - **Emergency kill switch** (`visum auto suspendre` immediately halts all automated sends).
 
-### Example: What happens when an agent tries to send without a visa?
+<details>
+<summary><strong>Technical trace: what happens when an agent tries to send without a visa? (exit 3 JSON + sequence)</strong></summary>
 
 ```bash
 $ visum envoyer --message 42 --texte "Approved — we'll ship Friday for €50k." --json
@@ -150,6 +151,8 @@ sequenceDiagram
     end
 ```
 
+</details>
+
 ---
 
 ## Local-First Architecture
@@ -158,8 +161,9 @@ sequenceDiagram
   <img src="docs/assets/visum-architecture.png" alt="Visum Local-First Multi-Channel Architecture" width="100%">
 </p>
 
-- **Zero-Port, Zero-LLM Core**: no open TCP port, no background web server, no model weights inside the core. Pure Python 3.12+ standard library + SQLite.
-- **Cross-Platform Schedulers**: native background sync templates for **Linux** (`systemd --user`), **macOS** (`launchd`), and **Windows** (Task Scheduler + user-SID ACLs). See [docs/PLATFORMS.md](docs/PLATFORMS.md).
+- **Zero-Port, Zero-LLM Core**: no open TCP port, no background web server, no model weights inside the core. Single standalone binary or pure Python 3.12+ standard library + SQLite.
+- **Strict Multi-Space Isolation**: keep work and personal spaces (`pro`, `perso`, `autre`) strictly sealed inside one database, each with its own accounts, schedules, and pause switch (`actif = 0`).
+- **Portable Daemon & Native Schedulers**: run `visum veiller` anywhere with zero OS scheduler setup, or use native templates for **Linux** (`systemd --user`), **macOS** (`launchd`), and **Windows** (Task Scheduler). See [docs/PLATFORMS.md](docs/PLATFORMS.md).
 
 ---
 
@@ -167,7 +171,20 @@ sequenceDiagram
 
 ### 1. Install
 
-Requires **Python 3.12+** (zero third-party dependencies for the core), or Docker.
+#### Standalone Binary (Zero Python Required — Linux, macOS Apple Silicon, Windows)
+
+Download the single executable for your OS from the [latest GitHub Release](https://github.com/human-in-command/visum/releases) (`visum-linux-x86_64`, `visum-macos-arm64`, or `visum-windows-x86_64.exe`), verify `SHA256SUMS.txt`, and run:
+
+```bash
+chmod +x visum-linux-x86_64
+./visum-linux-x86_64 --version
+./visum-linux-x86_64 veiller --intervalle 300   # OS-independent background polling daemon
+```
+
+Hand [skills/visum/SKILL.md](skills/visum/SKILL.md) to your AI agent (Claude Code, Cursor, Gemini, Codex, GitHub Copilot) so it immediately adopts the Pre-Flight + Visa workflow.
+
+<details>
+<summary><strong>Alternative installs: <code>uv tool</code> / <code>pipx</code> / source &amp; Docker (GHCR)</strong></summary>
 
 #### One-shot install (`uv tool` / `pipx`)
 
@@ -186,7 +203,6 @@ python3 -m pip install -e .
 
 # Verify installation & run the offline pure test suite
 visum --version
-visum --help
 python3 -m unittest discover -s tests -q
 ```
 
@@ -202,6 +218,8 @@ docker run --rm \
 ```
 
 *(Optional extras: `pip install -e ".[search]"` for local ONNX semantic search; `tzdata` on Windows when setting an explicit IANA timezone in `assistant.ini`. Default language is English; set `VISUM_LANG=fr` or `[general] langue = fr` for French.)*
+
+</details>
 
 ### 2. Configure a Connector
 
@@ -238,15 +256,18 @@ docker run --rm \
 </details>
 
 <details>
-<summary><strong>Google / Gmail (Draft-First Default)</strong></summary>
+<summary><strong>Google / Gmail &amp; Google Calendar (Unified Multi-Space, Draft-First Default)</strong></summary>
 
-Gmail runs as a dedicated instance with `[connecteur] module = gmail` and defaults to **draft-only mode** (`ENVOI=brouillon`) so outbound replies are saved as Gmail drafts for owner review until you explicitly allow direct sending.
+Add a `[compte.<slug>]` block with `provider = gmail` inside the same `assistant.ini` (isolated in its own `[espace.<slug>]`, e.g. `perso`), defaulting to **draft-only mode** (`envoi_mode = brouillon`) until you explicitly enable direct sending. Supports Gmail threads, attachments, and Google Calendar sync/writes through the same SHA-256 Pre-Flight gate.
 
 Follow the full OAuth desktop setup in [docs/GMAIL_CONNECTOR.md](docs/GMAIL_CONNECTOR.md).
 
 </details>
 
 ### 3. Dry-Run & Safe Outbound Flow
+
+<details>
+<summary><strong>Example CLI flow: open pre-flight → confirm SHA-256 → simulate → send</strong></summary>
 
 ```bash
 # 1. Open a pre-flight to inspect rules, style, recent exchanges, and recipients
@@ -264,11 +285,16 @@ visum envoyer --message 42 --texte "Thanks, I will review this tomorrow morning.
   --preflight PF-1 --parole "notes 108" --json
 ```
 
+</details>
+
 ---
 
 ## AI Agent Contract (`visum --json`)
 
-Structured operational reference for AI coding agents integrating with Visum.
+Structured JSON interface for AI agents (see also [skills/visum/SKILL.md](skills/visum/SKILL.md)): exit `0` success, `2` usage, **`3` guardrail refusal (nothing sent)**, `4` external error.
+
+<details>
+<summary><strong>Technical reference: exit codes &amp; core agent commands</strong></summary>
 
 ### Exit Codes
 
@@ -287,9 +313,12 @@ Structured operational reference for AI coding agents integrating with Visum.
 | **Inspect inbox** | `visum a-traiter --json` · `visum echanges <person> --json` | Pure read — never mutates database state or marks messages read remotely. |
 | **Hybrid search** | `visum recherche "<query>" --json` | Pure read — fuses SQLite FTS5 + local ONNX vectors across memory and exchanges. |
 | **Propose to owner** | `visum proposer --message <id> --texte "..." --json` | Freezes mode, transitions message to `propose`, awaits verified owner approval. |
-| **Pre-flight & send** | `visum preflight ouvrir` → `preflight confirmer PF-N` → `envoyer --preflight PF-N [--parole "..."]` | Mandatory SHA-256 binding, 20-min single-use TTL, live thread & member re-checks. |
+| **Pre-flight & send** | `visum preflight ouvrir` → `preflight confirmer PF-N` → `envoyer --preflight PF-N [--parole "..."]` | Mandatory SHA-256 binding (text, attachments, calendar), 20-min single-use TTL, live thread & member re-checks. |
 | **Dry-run any write** | Add `--simuler` to `envoyer`, `reagir`, or calendar writes | Evaluates every guardrail and returns planned actions with zero external side effects. |
+| **Portable daemon** | `visum veiller --intervalle 300` | OS-independent polling loop respecting per-space schedules (no `systemd`/`cron` needed). |
 | **Emergency kill switch** | `visum auto suspendre` / `visum auto reprendre --parole "..."` | Immediately halts all automated sends across every channel. |
+
+</details>
 
 ---
 
@@ -297,7 +326,8 @@ Structured operational reference for AI coding agents integrating with Visum.
 
 | Document | Description |
 |---|---|
-| [Interactive Showcase](https://human-in-command.github.io/visum/) | Visual walkthrough & live client-side Pre-Flight / `exit 3` simulator (EN / FR) |
+| [Showcase (EN / FR)](https://human-in-command.github.io/visum/) | Visual walkthrough of Visum's five real-world situations, memory dossier, and visa gate |
+| [skills/visum/SKILL.md](skills/visum/SKILL.md) | Ready-to-use Agent Skill for Claude Code, Cursor, Gemini, Codex, and GitHub Copilot |
 | [docs/REFERENCE.md](docs/REFERENCE.md) | Full technical reference, complete CLI catalog, and internal architecture ([FR](docs/fr/README.fr.md)) |
 | [GETTING_STARTED.md](GETTING_STARTED.md) | Day-1 onboarding, progressive adoption, and mandate workflow ([FR](docs/fr/DEMARRER.md)) |
 | [INSTALL.md](INSTALL.md) | Step-by-step installation for macOS & Windows + Entra ID IT request template ([FR](docs/fr/INSTALLER.md)) |
