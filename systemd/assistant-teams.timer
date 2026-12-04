@@ -1,0 +1,13 @@
+[Unit]
+Description=assistant : collecte Teams chaque minute, 24h/24 (hors creneau : le chat de notes une minute sur cinq)
+
+[Timer]
+# Chaque minute, tous les jours : la garde du code (temps.en_creneau, heure de Paris, 8h-20h lun-ven) decide de la passe Teams ;
+# hors creneau elle ne lit que le chat de notes du titulaire, une minute sur cinq. Les mails et l'agenda
+# restent sur assistant-collecte.timer (5 min).
+OnCalendar=*-*-* *:*:00
+Persistent=false
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

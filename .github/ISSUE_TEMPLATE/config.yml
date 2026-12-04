@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability (Private Report)
+    url: https://github.com/human-in-command/visum/security/advisories/new
+    about: Report a security issue privately via GitHub Security Advisories — never in a public issue.
+  - name: Documentation & Reference
+    url: https://github.com/human-in-command/visum/blob/main/docs/REFERENCE.md
+    about: Read the full technical reference, CLI catalog, and installation guides.
+  - name: Accessibility Policy
+    url: https://github.com/human-in-command/visum/blob/main/ACCESSIBILITY.md
+    about: Review Visum's accessibility commitments and how to report an accessibility barrier.

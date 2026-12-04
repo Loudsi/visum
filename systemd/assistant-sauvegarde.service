@@ -1,0 +1,8 @@
+[Unit]
+Description=assistant : sauvegarde coherente de la base (5 copies tournantes)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/assistant sauvegarder
+Nice=15
+IOSchedulingClass=idle

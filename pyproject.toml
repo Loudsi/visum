@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "visum"
+version = "0.1.0"
+description = "Local-first, guardrailed multi-channel CLI for AI personal assistants — the agent reads, the owner decides, nothing leaves without a visa."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+authors = [
+    { name = "Visum Maintainers" },
+]
+keywords = [
+    "ai-agent",
+    "personal-assistant",
+    "guardrails",
+    "cli",
+    "microsoft-365",
+    "gmail",
+    "local-first",
+    "sqlite",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Communications :: Email",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+search = [
+    "numpy==2.5.4",
+    "onnxruntime==1.31.0",
+    "tokenizers==0.23.3",
+]
+windows = [
+    "tzdata",
+]
+
+[project.urls]
+Homepage = "https://github.com/human-in-command/visum"
+Repository = "https://github.com/human-in-command/visum"
+Documentation = "https://human-in-command.github.io/visum/"
+Issues = "https://github.com/human-in-command/visum/issues"
+Security = "https://github.com/human-in-command/visum/security/advisories"
+
+[project.scripts]
+visum = "visum.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["visum*", "assistant*"]
+
+[tool.setuptools.package-data]
+assistant = ["locales/*.json"]

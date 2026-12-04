@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  assistant : sauvegarde coherente de la base (5 copies tournantes), une fois par jour, comme
+  systemd/assistant-sauvegarde.timer. Heure LOCALE 12:30 (pas 01:30 UTC comme sous Linux, ou elle precede la sauvegarde du poste) : un poste
+  portable est rarement allume la nuit ; si le Mac dormait a l'heure dite, launchd lance la sauvegarde au reveil.
+  Gabarit : @PYTHON@, @RACINE@ et @JOURNAUX@ sont remplaces par installer.sh.
+-->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>local.assistant.sauvegarde</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>@PYTHON@</string>
+		<string>-m</string>
+		<string>assistant</string>
+		<string>sauvegarder</string>
+	</array>
+	<key>WorkingDirectory</key>
+	<string>@RACINE@</string>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PYTHONPATH</key>
+		<string>@RACINE@</string>
+		<key>PYTHONUTF8</key>
+		<string>1</string>
+	</dict>
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Hour</key>
+		<integer>12</integer>
+		<key>Minute</key>
+		<integer>30</integer>
+	</dict>
+	<key>RunAtLoad</key>
+	<false/>
+	<key>Nice</key>
+	<integer>15</integer>
+	<key>LowPriorityIO</key>
+	<true/>
+	<key>ProcessType</key>
+	<string>Background</string>
+	<key>StandardOutPath</key>
+	<string>/dev/null</string>
+	<key>StandardErrorPath</key>
+	<string>@JOURNAUX@/sauvegarde.log</string>
+</dict>
+</plist>

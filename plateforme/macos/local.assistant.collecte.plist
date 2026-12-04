@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  assistant : collecte M365 (mails, agenda, indexation) toutes les 5 min, comme systemd/assistant-collecte.timer.
+  La fenetre horaire (jours ouvres, 8h-20h Paris) est decidee par le code ; le verrou du code evite tout chevauchement.
+  Gabarit : @PYTHON@, @RACINE@ et @JOURNAUX@ sont remplaces par installer.sh.
+-->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>local.assistant.collecte</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>@PYTHON@</string>
+		<string>-m</string>
+		<string>assistant</string>
+		<string>collecter</string>
+	</array>
+	<key>WorkingDirectory</key>
+	<string>@RACINE@</string>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PYTHONPATH</key>
+		<string>@RACINE@</string>
+		<key>PYTHONUTF8</key>
+		<string>1</string>
+	</dict>
+	<key>StartInterval</key>
+	<integer>300</integer>
+	<key>RunAtLoad</key>
+	<false/>
+	<key>Nice</key>
+	<integer>15</integer>
+	<key>LowPriorityIO</key>
+	<true/>
+	<key>ProcessType</key>
+	<string>Background</string>
+	<key>StandardOutPath</key>
+	<string>/dev/null</string>
+	<key>StandardErrorPath</key>
+	<string>@JOURNAUX@/collecte.log</string>
+</dict>
+</plist>

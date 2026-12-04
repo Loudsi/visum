@@ -1,0 +1,52 @@
+name: Feature Request
+description: Propose a new connector, guardrail, CLI capability, or accessibility improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share an idea to improve Visum's local-first memory, deterministic guardrails, connectors, or accessibility.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Core CLI / Pre-flight / Guardrails
+        - Connector (M365, Gmail, Slack, IMAP, Matrix, ...)
+        - ChannelBridge / Notifications
+        - Local Search / Memory
+        - Packaging / Docker / Platform Installers
+        - Accessibility / Internationalization (i18n)
+        - Documentation / Showcase
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What workflow or limitation are you trying to solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the CLI contract, guardrail behavior, or UX you envision.
+    validations:
+      required: true
+
+  - type: textarea
+    id: guardrails
+    attributes:
+      label: Guardrail & safety considerations
+      description: Does this touch outbound writes, authorization (`--parole`), mandates, or sensitive local files? How should it fail safely (exit code 3)?
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any workarounds or alternative designs you considered.

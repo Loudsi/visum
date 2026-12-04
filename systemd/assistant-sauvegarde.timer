@@ -1,0 +1,11 @@
+[Unit]
+Description=assistant : sauvegarde de la base chaque jour a 01:30 UTC
+
+[Timer]
+# Avant la sauvegarde generale du poste d'origine (restic vers 02:03 UTC) : elle emporte cette copie.
+OnCalendar=*-*-* 01:30:00 UTC
+Persistent=false
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

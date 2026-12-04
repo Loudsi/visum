@@ -1,0 +1,12 @@
+[Unit]
+Description=assistant : collecte Teams (chats, chat de notes, chats chauds), reveille l'assistant sur du neuf
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/assistant collecter --teams
+# une passe dure 50 s au plus (boucle des chats chauds et du chat de notes toutes les 15 s) ; le timer relance chaque minute,
+# le verrou propre a Teams (a cote de la base) evite tout chevauchement. Sur un 429 de Microsoft, la commande recule d'elle-meme.
+TimeoutStartSec=3min
+# priorite CPU basse : la passe cede sous charge, c'est voulu ; meme choix que assistant-collecte
+Nice=15
+IOSchedulingClass=idle

@@ -1,0 +1,5 @@
+# Dépendances du venv de la recherche sémantique (lot N15), installées par `assistant recherche installer`
+# (venv hors dépôt : ~/.local/share/assistant/venv). Utilisées SEULEMENT par assistant/embeddings_travailleur.py.
+numpy==2.5.4
+onnxruntime==1.31.0
+tokenizers==0.23.3

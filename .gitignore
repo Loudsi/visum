@@ -1,0 +1,30 @@
+# Mode de travail propre à la machine (non commité)
+AGENT.local.md
+
+# Secrets : ils vivent hors dépôt (~/.config/m365/, ~/.config/assistant/).
+# Garde-fou si une copie atterrit ici par erreur.
+*.env
+.env
+.env.*
+*.key
+token*.json
+canal-auto.json
+
+# États : ils vivent hors dépôt (~/.local/state/m365*/). Même garde-fou.
+*.log
+*.jsonl
+*.jsonl.*
+etat.json
+
+# Pièces jointes téléchargées (m365.py piece --vers) : jamais versionnées
+pieces/
+
+# Python et outils
+__pycache__/
+*.pyc
+.playwright-mcp/
+
+# Base de l'assistant : hors depot (~/.local/state/assistant/)
+*.db
+*.db-wal
+*.db-shm

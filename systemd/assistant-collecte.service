@@ -1,0 +1,13 @@
+[Unit]
+Description=assistant : collecte M365 (mails, agenda, indexation), reveille l'assistant sur du neuf
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/assistant collecter
+# Teams (chats, chat de notes, chats chauds) a sa propre passe, assistant-teams.timer, chaque minute. Cette passe
+# ne lit plus que les mails et l'agenda puis indexe : quelques secondes, plus de boucle de 4 min 45. Le flock du code evite
+# tout chevauchement entre deux passes mails.
+TimeoutStartSec=8min
+# priorite CPU basse : la passe cede sous charge, c'est voulu (le poste sert a autre chose)
+Nice=15
+IOSchedulingClass=idle

@@ -1,0 +1,87 @@
+name: Bug Report
+description: Report a bug in Visum (CLI, guardrails, connectors, scheduling, or documentation)
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug!
+        **Privacy reminder:** never paste OAuth tokens, `app.env`, `assistant.db`, real personal emails/messages, or internal identifiers. Use synthetic examples only.
+        For security vulnerabilities, please use [Private Vulnerability Reporting](https://github.com/human-in-command/visum/security/advisories) instead of a public issue.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear, concise description of the bug.
+      placeholder: Describe the unexpected behavior...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Exact `visum` commands or scenario (using synthetic data only).
+      placeholder: |
+        1. Run `visum ... --json`
+        2. Observe exit code / output...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What you expected to happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: output
+    attributes:
+      label: Redacted command output / traceback
+      description: Paste relevant CLI output or `--json` envelope with any personal data or secrets removed.
+      render: shell
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Linux
+        - macOS
+        - Windows
+        - Docker (GHCR)
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Visum & Python version
+      description: Output of `visum --version` and `python3 --version`.
+      placeholder: "visum 0.2.0 / Python 3.12.x"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: connector
+    attributes:
+      label: Connector / Mode
+      options:
+        - Microsoft 365 (m365)
+        - Gmail (gmail)
+        - Offline / Core CLI only
+        - Showcase website (site/)
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy & Safety Check
+      options:
+        - label: I confirmed this report contains no secrets, tokens, or real personal/private messages.
+          required: true

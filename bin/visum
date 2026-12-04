@@ -1,0 +1,6 @@
+#!/bin/sh
+# Visum launcher: resolves the repository root from this script's real path (symlinks followed).
+racine=$(dirname "$(dirname "$(readlink -f "$0")")")
+PYTHONPATH="$racine${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH
+exec python3 -m visum "$@"

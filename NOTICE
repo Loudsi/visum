@@ -1,0 +1,35 @@
+Visum
+Copyright (C) Visum Contributors
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+See LICENSE for the full license text.
+
+------------------------------------------------------------------------
+Core Runtime
+------------------------------------------------------------------------
+
+The Visum core CLI (`visum` / `assistant`) uses only the Python 3.12+
+standard library and SQLite. It bundles no third-party runtime packages.
+
+------------------------------------------------------------------------
+Optional Local Semantic Search Components (not bundled)
+------------------------------------------------------------------------
+
+When the user explicitly installs the optional local semantic search
+environment (`visum recherche installer` or `pip install .[search]`),
+the following third-party packages and model files are downloaded into
+the user's local data directory (verified by pinned SHA-256 checksums):
+
+- numpy (BSD-3-Clause) — https://numpy.org/
+- onnxruntime (MIT) — https://onnxruntime.ai/
+- tokenizers (Apache-2.0) — https://github.com/huggingface/tokenizers
+- intfloat/multilingual-e5-small (MIT) — base model
+- sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (Apache-2.0) — base model
+
+Note: The ONNX conversion repositories downloaded for local inference do
+not always publish explicit license metadata in their repository cards;
+their upstream base models carry the permissive licenses listed above.
