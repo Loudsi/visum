@@ -75,8 +75,8 @@ Everything lives in a single private SQLite database (`0600` on POSIX, user-SID-
 
 ### 5. Harness-Agnostic & Modular Human Channels (Open Roadmap)
 - **Switch AI models anytime — keep 100% of your memory & guardrails**: works seamlessly with **Claude Code**, **Cursor**, **GitHub Copilot**, **Gemini**, **Codex**, or any CLI-capable agent.
-- **Any human channel**: **Microsoft 365** (Teams 1:1/group/self-notes, Outlook email, Calendar, reactions, attachments) and **Google / Gmail** (threads, search, **draft-first safety by default**) ship today in pure Python stdlib.
-- **Open Connector Roadmap**: The modular connector layer makes adding new channels straightforward — **Slack**, **WhatsApp**, **Telegram**, **Discord**, **IMAP / SMTP**, and an **MCP Server Wrapper** are open for PRs. See [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Any human channel**: **Microsoft 365** (Teams 1:1/group/self-notes, Outlook email, Calendar, reactions, attachments), **Google / Gmail & Calendar** (threads, search, multi-calendar, **draft-first safety by default**), and **standard IMAP / SMTP** (Fastmail, Proton Bridge, iCloud, self-hosted, **draft-first safety by default**) ship today in pure Python stdlib.
+- **Open Connector Roadmap**: The modular connector layer makes adding new channels straightforward — **Slack**, **WhatsApp**, **Telegram**, **Discord**, and an **MCP Server Wrapper** are open for PRs. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
@@ -135,7 +135,7 @@ sequenceDiagram
     autonumber
     participant Agent as AI Agent
     participant Visum as Visum CLI (Pure Guardrail Core)
-    participant API as M365 / Gmail API
+    participant API as M365 / Gmail / IMAP-SMTP
 
     Agent->>Visum: visum preflight ouvrir --message 42 --sujet "Status" --engagement non --json
     Visum-->>Agent: PF-1 (mode matrix, mandates, tone, recent exchanges, member snapshot)
@@ -264,6 +264,15 @@ Follow the full OAuth desktop setup in [docs/GMAIL_CONNECTOR.md](docs/GMAIL_CONN
 
 </details>
 
+<details>
+<summary><strong>Standard IMAP / SMTP (Fastmail, Proton Bridge, iCloud, Self-Hosted — Draft-First Default)</strong></summary>
+
+Add a `[compte.<slug>]` block with `provider = imap` inside `assistant.ini` and credentials in `~/.config/imap/app.env` (`chmod 600`; Windows: `%APPDATA%\imap\app.env`). Pure Python stdlib (`imaplib` + `smtplib`), read-only inbox polling, strict MIME read-back verification, and **draft-only mode** (`ENVOI=brouillon`) by default.
+
+Follow the full setup guide in [docs/IMAP_CONNECTOR.md](docs/IMAP_CONNECTOR.md).
+
+</details>
+
 ### 3. Dry-Run & Safe Outbound Flow
 
 <details>
@@ -303,7 +312,7 @@ Structured JSON interface for AI agents (see also [skills/visum/SKILL.md](skills
 | `0` | Success | `{ "ok": true, "commande": "...", "heure_locale": "...", "donnees": {...}, "avertissements": [...] }` |
 | `2` | Usage / invalid arguments | `{ "ok": false, "commande": "...", "erreur": { "code": "usage", "raison": "..." } }` |
 | `3` | **Guardrail refusal** | `{ "ok": false, "commande": "...", "refus": { "code", "raison", "regle" }, "refus_tous": [...] }` |
-| `4` | External API error (Graph / Gmail) | `{ "ok": false, "commande": "...", "erreur": { "code": "externe", "raison": "..." } }` |
+| `4` | External API error (Graph / Gmail / IMAP-SMTP) | `{ "ok": false, "commande": "...", "erreur": { "code": "externe", "raison": "..." } }` |
 
 ### Core Agent Commands
 
@@ -334,7 +343,8 @@ Structured JSON interface for AI agents (see also [skills/visum/SKILL.md](skills
 | [TRIGGERS.md](TRIGGERS.md) | Wake-up modes (`notes`, `command`, `bridge` JSON contract) and scheduling ([FR](docs/fr/DECLENCHEMENT.md)) |
 | [GRAPH_GOTCHAS.md](GRAPH_GOTCHAS.md) | Known Microsoft Graph & tenant caveats ([FR](docs/fr/PIEGES_GRAPH.md)) |
 | [AGENTS.md](AGENTS.md) & [guides/ASSISTANT.md](guides/ASSISTANT.md) | AI agent entry point and role conduct rules ([FR](docs/fr/AGENTS.fr.md) · [FR](docs/fr/ASSISTANT.fr.md)) |
-| [docs/GMAIL_CONNECTOR.md](docs/GMAIL_CONNECTOR.md) | Gmail connector setup, OAuth scopes, draft-first mode, and limits ([FR](docs/fr/CONNECTEUR_GMAIL.md)) |
+| [docs/GMAIL_CONNECTOR.md](docs/GMAIL_CONNECTOR.md) | Gmail & Google Calendar connector setup, OAuth scopes, draft-first mode, and limits ([FR](docs/fr/CONNECTEUR_GMAIL.md)) |
+| [docs/IMAP_CONNECTOR.md](docs/IMAP_CONNECTOR.md) | Standard IMAP / SMTP connector setup, TLS/STARTTLS presets, draft-first mode, and limits ([FR](docs/fr/CONNECTEUR_IMAP.md)) |
 | [docs/PLATFORMS.md](docs/PLATFORMS.md) | Linux, macOS, and Windows paths, user-only ACLs, and schedulers ([FR](docs/fr/PLATEFORMES.md)) |
 | [SECURITY.md](SECURITY.md) | Security model, hard-coded guardrails, and private vulnerability reporting |
 | [ACCESSIBILITY.md](ACCESSIBILITY.md) | Accessibility commitments, supported environments, and barrier reporting |

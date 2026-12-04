@@ -17,7 +17,8 @@ from .base import manque_au_contrat
 
 DEFAUT = "m365"
 INTEGRES = {"m365": "assistant.connecteurs.m365.connecteur",
-            "gmail": "assistant.connecteurs.gmail.connecteur"}     # 
+            "gmail": "assistant.connecteurs.gmail.connecteur",
+            "imap": "assistant.connecteurs.imap.connecteur"}
 
 _cibles = dict(INTEGRES)      # nom -> chemin de module (texte) ou module / objet déjà chargé
 _actif = DEFAUT
